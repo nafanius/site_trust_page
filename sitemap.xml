@@ -112,4 +112,166 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/contacts"/>
   </url>
 
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/legalization</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/legalization"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/legalization"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/legalization"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/pl/legalization</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/legalization"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/legalization"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/legalization"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/ru/legalization</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/legalization"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/legalization"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/legalization"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/business</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/business"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/business"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/business"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/pl/business</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/business"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/business"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/business"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/ru/business</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/business"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/business"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/business"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/home</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/home"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/home"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/home"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/pl/home</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/home"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/home"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/home"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/ru/home</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/home"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/home"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/home"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/news/citizen-poland</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/citizen-poland"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/citizen-poland"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/citizen-poland"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/pl/news/citizen-poland</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/citizen-poland"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/citizen-poland"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/citizen-poland"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/ru/news/citizen-poland</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/citizen-poland"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/citizen-poland"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/citizen-poland"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/news/resiaent-poland</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/resiaent-poland"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/resiaent-poland"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/resiaent-poland"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/pl/news/resiaent-poland</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/resiaent-poland"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/resiaent-poland"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/resiaent-poland"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/ru/news/resiaent-poland</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/resiaent-poland"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/resiaent-poland"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/resiaent-poland"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/news/card-pobyt</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/card-pobyt"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/card-pobyt"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/card-pobyt"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/pl/news/card-pobyt</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/card-pobyt"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/card-pobyt"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/card-pobyt"/>
+  </url>
+
+  <url>
+    <loc>https://nafanius.github.io/site_trust_page/ru/news/card-pobyt</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/news/card-pobyt"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/news/card-pobyt"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/news/card-pobyt"/>
+  </url>
+
 </urlset>
