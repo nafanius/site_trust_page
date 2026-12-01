@@ -237,12 +237,39 @@ const News = (() => {
     metaDesc.setAttribute('content', escapeHtml(desc));
     
     const canonicalLink = `${domainName}${item.language_link}`;
-    let LinkCan = document.querySelector('link[name="canonical"]');
-    LinkCan.setAttribute('href',canonicalLink);
+    let LinkCan = document.querySelector('link[rel="canonical"]');
+    if (LinkCan) {
+      LinkCan.setAttribute('href', canonicalLink);
+    }
     let ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) {
       ogUrl.setAttribute('content', canonicalLink);
     }
+
+    // hreflang alternate links for all supported languages (international SEO)
+    const availableLangs = (window.I18n && typeof I18n.getAvailableLanguages === 'function')
+      ? I18n.getAvailableLanguages()
+      : ['en', 'ru', 'pl'];
+    const newsPath = item.slug ? `/news/${item.slug}` : `/news/${item.id}`;
+    availableLangs.forEach((altLang) => {
+      const altHref = `${domainName}${I18n.localizedUrl(newsPath, altLang)}`;
+      let existing = document.querySelector(`link[rel="alternate"][hreflang="${altLang}"]`);
+      if (!existing) {
+        existing = document.createElement('link');
+        existing.setAttribute('rel', 'alternate');
+        existing.setAttribute('hreflang', altLang);
+        document.head.appendChild(existing);
+      }
+      existing.setAttribute('href', altHref);
+    });
+    let xDefault = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
+    if (!xDefault) {
+      xDefault = document.createElement('link');
+      xDefault.setAttribute('rel', 'alternate');
+      xDefault.setAttribute('hreflang', 'x-default');
+      document.head.appendChild(xDefault);
+    }
+    xDefault.setAttribute('href', `${domainName}${I18n.localizedUrl(newsPath, 'en')}`);
 
     // OG title
     let title = (item.title || '').slice(0, 160);
@@ -254,7 +281,7 @@ const News = (() => {
     if (ogDesc) ogDesc.setAttribute('content', desc);
 
     // og image
-    const imageOg = (item.image|| domainName+'/assets/1.png' || '')
+    const imageOg = item.image || domainName + '/assets/1.png' || '';
 
     if (imageOg) {
       let ogImage = document.querySelector('meta[property="og:image"]');

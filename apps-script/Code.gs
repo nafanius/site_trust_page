@@ -42,8 +42,8 @@ const SHEET_NAMES = {
   CATEGORY_TRANSLATIONS: 'category_translations'
 };
 
-const CACHE_TTL_SECONDS = 1; // 6 hours — content changes infrequently, good for performance on GitHub Pages
-const SPREADSHEET_ID = 
+const CACHE_TTL_SECONDS = 3600; // 6 hours — content changes infrequently, good for performance on GitHub Pages
+const SPREADSHEET_ID = "1Q2AId1lQswHVwPzeNqt30-j_tjXmlFG2ZCUw1I9nGvQ"
 /**
  * Main entry point for GET requests.
  */
@@ -82,6 +82,11 @@ function doGet(e) {
       case 'menu': {
         const lang = params.lang || 'en';
         result = getMenu(lang);
+        break;
+      }
+
+      case 'sitemap': {
+        result = getSitemapRoutes();
         break;
       }
 
@@ -289,7 +294,6 @@ function getNews(lang = 'en') {
     } else {
       dateVal = String(dateVal).trim();
     }
-
     result.push({
       id: Number(n.id) || nid,
       slug: n.slug || '',
@@ -309,7 +313,7 @@ function getNews(lang = 'en') {
     });
   });
 
-  // Sort by sort (desc) then date (desc) — use timestamps for robust comparison
+  // Sort by sort (desc) then date (desc)
   result.sort((a, b) => {
     const sa = Number(newsRows.find(r => String(r.id) === String(a.id))?.sort) || 0;
     const sb = Number(newsRows.find(r => String(r.id) === String(b.id))?.sort) || 0;
@@ -544,6 +548,88 @@ function pickSimpleTranslation(translationsForId, requestedLang, fallbackLang) {
 }
 
 /**
+ * Build the full list of public sitemap routes (language-independent) from
+ * Google Sheets so the frontend sitemap generator can discover CMS content
+ * without any GitHub edits.
+ *
+ * Returns an array of { route, lang } entries:
+ *   { route: "/", lang: "en" }        -> https://domain/
+ *   { route: "/news", lang: "ru" }    -> https://domain/ru/news
+ *   { route: "/news/my-slug", lang: "pl"} -> https://domain/pl/news/my-slug
+ *
+ * Structural routes (/, /news, /about, /contacts) are always included.
+ * CMS pages and news items are discovered from the `pages` and `news` sheets.
+ */
+function getSitemapRoutes() {
+  const cacheKey = 'sitemap_routes';
+  const cache = CacheService.getScriptCache();
+  const cached = cache.get(cacheKey);
+  if (cached) {
+    return JSON.parse(cached);
+  }
+
+  const settings = getSettings();
+  const langs = (settings.available_languages || 'en,ru,pl')
+    .split(',').map(s => String(s).trim()).filter(Boolean);
+  if (langs.length === 0) langs = ['en', 'ru', 'pl'];
+
+  const routes = [];
+
+  // Structural routes that always exist (router contract).
+  ['', 'news', 'about', 'contacts'].forEach(function(route) {
+    langs.forEach(function(lang) {
+      routes.push({ route: route, lang: lang });
+    });
+  });
+
+  // Dynamic CMS pages from the `pages` sheet.
+  try {
+    const pages = sheetToObjects(SHEET_NAMES.PAGES);
+    pages.forEach(function(p) {
+      const active = String(p.active).toUpperCase() === 'TRUE' || p.active === true || p.active === 1;
+      const slug = String(p.slug || '').trim();
+      if (active && slug) {
+        langs.forEach(function(lang) {
+          routes.push({ route: slug, lang: lang });
+        });
+      }
+    });
+  } catch (e) {
+    // pages sheet may not exist yet; skip gracefully.
+  }
+
+  // Dynamic news items from the `news` sheet.
+  try {
+    const news = sheetToObjects(SHEET_NAMES.NEWS);
+    news.forEach(function(n) {
+      const active = String(n.active).toUpperCase() === 'TRUE' || n.active === true || n.active === 1;
+      const slug = String(n.slug || '').trim();
+      if (active && slug) {
+        langs.forEach(function(lang) {
+          routes.push({ route: '/news/' + slug, lang: lang });
+        });
+      }
+    });
+  } catch (e) {
+    // news sheet may not exist yet; skip gracefully.
+  }
+
+  // Deduplicate by route|lang.
+  var seen = {};
+  var unique = [];
+  routes.forEach(function(r) {
+    var key = r.route + '|' + r.lang;
+    if (!seen[key]) {
+      seen[key] = true;
+      unique.push(r);
+    }
+  });
+
+  cache.put(cacheKey, JSON.stringify(unique), 3600); // cache 1 hour
+  return unique;
+}
+
+/**
  * Optional: force clear cache (useful during development).
  * Call manually from Apps Script editor if needed.
  */
@@ -551,8 +637,64 @@ function clearCache() {
   CacheService.getScriptCache().removeAll([
     'settings',
     'news_en', 'news_ru', 'news_pl',
-    'menu_en', 'menu_ru', 'menu_pl'
+    'menu_en', 'menu_ru', 'menu_pl',
+    'sitemap_routes',
+    'page_home_en', 'page_home_ru', 'page_home_pl',
+    'page_news_en', 'page_news_ru', 'page_news_pl',
+    'page_about_en', 'page_about_ru', 'page_about_pl',
+    'page_contacts_en', 'page_contacts_ru', 'page_contacts_pl'
   ]);
   // Pages and news items are cached per-slug/id, so a full clear is safer in dev
   // For production you can leave it or implement more granular invalidation.
 }
+
+
+function doPost(e) {
+  
+  const data = JSON.parse(e.postData.contents);
+  console.log(data)
+
+
+  const name = data.name;
+  const phone = data.phone;
+  const message = data.message;
+
+
+  const sheet = SpreadsheetApp
+        .openById("19TPK-nNL8D_BPph1kmL4n2Z6Y8RWJ-rMvKK6aj2WXjo")
+        .getSheetByName("Form Responses 2");
+
+  sheet.appendRow([
+    new Date(),
+    name,
+    phone,
+    message
+  ]);
+  console.log(sheet)
+
+  MailApp.sendEmail({
+    to: "ilinamv1979@gmail.com",
+    subject: "Новая заявка с сайта",
+    htmlBody: `
+      <h2>Новая заявка</h2>
+      <p><b>Имя:</b> ${name}</p>
+      <p><b>Телефон:</b> ${phone}</p>
+      <p><b>Сообщение:</b> ${message}</p>
+    `
+  });
+}
+
+
+function testDoPost() {
+  const testData = {
+    postData: {
+      contents: JSON.stringify({
+        name: "Test User",
+        phone: "+123456789",
+        message: "Hello, this is a test message."
+      })
+    }
+  };
+
+  doPost(testData);
+} 

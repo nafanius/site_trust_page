@@ -138,12 +138,12 @@ const Pages = (() => {
     }
 
     if (page.slug) {
-      langSlug = I18n.localizedUrl(page.slug, currentLang);
+      let langSlug = I18n.localizedUrl(page.slug, currentLang);
       if (langSlug.endsWith('home')) {
         langSlug = langSlug.slice(0, -4);
       }
       const canonicalLink = `${domainName}${langSlug}`;
-      let LinkCan = document.querySelector('link[name="canonical"]');
+      let LinkCan = document.querySelector('link[rel="canonical"]');
       if (LinkCan) {
         LinkCan.setAttribute('href', canonicalLink);
       }
@@ -151,6 +151,32 @@ const Pages = (() => {
       if (ogUrl) {
         ogUrl.setAttribute('content', canonicalLink);
       }
+
+      // hreflang alternate links for all supported languages (international SEO)
+      const availableLangs = (window.I18n && typeof I18n.getAvailableLanguages === 'function')
+        ? I18n.getAvailableLanguages()
+        : ['en', 'ru', 'pl'];
+      availableLangs.forEach((altLang) => {
+        const altPath = I18n.localizedUrl(page.slug, altLang);
+        const altHref = `${domainName}${altPath}`;
+        let existing = document.querySelector(`link[rel="alternate"][hreflang="${altLang}"]`);
+        if (!existing) {
+          existing = document.createElement('link');
+          existing.setAttribute('rel', 'alternate');
+          existing.setAttribute('hreflang', altLang);
+          document.head.appendChild(existing);
+        }
+        existing.setAttribute('href', altHref);
+      });
+      // x-default points to the default language (en)
+      let xDefault = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
+      if (!xDefault) {
+        xDefault = document.createElement('link');
+        xDefault.setAttribute('rel', 'alternate');
+        xDefault.setAttribute('hreflang', 'x-default');
+        document.head.appendChild(xDefault);
+      }
+      xDefault.setAttribute('href', `${domainName}${I18n.localizedUrl(page.slug, 'en')}`);
     }
   }
 

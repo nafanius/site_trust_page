@@ -12,5 +12,5 @@ Allow: /
 Disallow: /apps-script/
 Disallow: /.git/
 
-Sitemap: https://YOUR_USERNAME.github.io/YOUR_REPO/sitemap.xml
+Sitemap: https://nafanius.github.io/site_trust_page/sitemap.xml
 

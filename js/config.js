@@ -17,8 +17,9 @@ const CONFIG = {
   // Number of news items to show per page (used by news.js)
   NEWS_PER_PAGE: 12,
 
-  // Number of news items to show per page (used by news.js)
-  DOMAIN_NAME: 'https://nafanius.github.io',
+  // Canonical site URL used for SEO (canonical, og:url, sitemap).
+  // GitHub Pages project site: https://<user>.github.io/<repo>/
+  DOMAIN_NAME: 'https://nafanius.github.io/site_trust_page',
 
   // Site name for SEO and page title
   SITE_NAME: 'Trust In Poland Legal'
