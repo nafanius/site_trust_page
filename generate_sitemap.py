@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -52,6 +53,38 @@ def read_config() -> dict:
     return {"domain": domain, "api_url": api_url}
 
 
+def fetch_json(api_url: str, action: str, params: dict = None) -> dict:
+    """Call Apps Script ?action=... and return parsed JSON (handles JSONP)."""
+    url = api_url + ("&" if "?" in api_url else "?") + "action=" + action
+    for key, value in (params or {}).items():
+        url += "&" + key + "=" + urllib.parse.quote(str(value))
+
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "TrustSite-sitemap-generator/1.0"}
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read().decode("utf-8").strip()
+
+    if raw.startswith(")"):
+        raw = raw[raw.index("(") + 1 : raw.rindex(")")]
+    return json.loads(raw)
+
+
+def page_exists(api_url: str, slug: str) -> bool:
+    """Return True only if the CMS page exists (data is a non-empty object).
+
+    Apps Script returns {success:true, data:null} for a missing page, so we
+    must check `data`, not just `success`. On network/parse errors we keep the
+    route (return True) to avoid dropping real pages due to a transient error.
+    """
+    try:
+        payload = fetch_json(api_url, "page", {"slug": slug, "lang": "en"})
+    except Exception:
+        return True
+    data = payload.get("data")
+    return isinstance(data, dict) and len(data) > 0
+
+
 def fetch_sitemap_routes(api_url: str) -> list:
     """Call Apps Script ?action=sitemap and return list of {route, lang}.
 
@@ -59,9 +92,11 @@ def fetch_sitemap_routes(api_url: str) -> list:
     does not yet support the `sitemap` action (it must be redeployed after
     editing Code.gs). Once redeployed, CMS pages/news are discovered
     dynamically from Google Sheets.
-    """
-    sitemap_url = api_url + ("&" if "?" in api_url else "?") + "action=sitemap"
 
+    Every non-structural page route is verified via `action=page` so that
+    stale/placeholder rows (e.g. an inactive `about`) never leak into the
+    sitemap even if the deployed API still lists them.
+    """
     structural_fallback = [
         {"route": "", "lang": "en"},
         {"route": "", "lang": "ru"},
@@ -72,24 +107,9 @@ def fetch_sitemap_routes(api_url: str) -> list:
     ]
 
     try:
-        req = urllib.request.Request(
-            sitemap_url,
-            headers={"User-Agent": "TrustSite-sitemap-generator/1.0"},
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            raw = resp.read().decode("utf-8")
+        payload = fetch_json(api_url, "sitemap")
     except Exception as exc:
         print("[sitemap] Could not reach Apps Script API ({}); using structural fallback.".format(exc))
-        return structural_fallback
-
-    raw = raw.strip()
-    if raw.startswith(")"):
-        raw = raw[raw.index("(") + 1 : raw.rindex(")")]
-
-    try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError:
-        print("[sitemap] Apps Script returned non-JSON; using structural fallback.")
         return structural_fallback
 
     if not payload.get("success"):
@@ -112,7 +132,24 @@ def fetch_sitemap_routes(api_url: str) -> list:
     # as a separate /home URL. Drop it regardless of what the API returns.
     routes = [r for r in routes if str(r.get("route", "")).strip("/").lower() != "home"]
 
-    return routes
+    # Verify each non-structural page actually exists in the CMS. Structural
+    # routes ('' and 'news') and news detail routes (/news/<slug>) are trusted.
+    verified = []
+    seen_slugs = {}
+    for r in routes:
+        route = str(r.get("route", ""))
+        clean = route.strip("/")
+        if clean == "" or clean == "news" or clean.startswith("news/"):
+            verified.append(r)
+            continue
+        if clean not in seen_slugs:
+            seen_slugs[clean] = page_exists(api_url, clean)
+        if seen_slugs[clean]:
+            verified.append(r)
+        else:
+            print("[sitemap] Skipping non-existent page route: /{}".format(clean))
+
+    return verified
 
 
 def route_url(route: str, language: str, default_language: str) -> str:

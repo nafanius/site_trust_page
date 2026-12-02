@@ -59,33 +59,6 @@
   </url>
 
   <url>
-    <loc>https://nafanius.github.io/site_trust_page/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/about"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/about"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/about"/>
-  </url>
-
-  <url>
-    <loc>https://nafanius.github.io/site_trust_page/pl/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/about"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/about"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/about"/>
-  </url>
-
-  <url>
-    <loc>https://nafanius.github.io/site_trust_page/ru/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/about"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/about"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/about"/>
-  </url>
-
-  <url>
     <loc>https://nafanius.github.io/site_trust_page/contacts</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
