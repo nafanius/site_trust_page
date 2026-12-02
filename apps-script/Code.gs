@@ -575,8 +575,11 @@ function getSitemapRoutes() {
 
   const routes = [];
 
-  // Structural routes that always exist (router contract).
-  ['', 'news', 'about', 'contacts'].forEach(function(route) {
+  // Structural routes that always exist (router contract): home (/) and news list.
+  // NOTE: `home` slug in the pages sheet maps to `/` and must NOT be emitted as
+  // a separate `/home` URL. Other pages (about, contacts, services, ...) are
+  // discovered dynamically from the `pages` sheet below.
+  ['', 'news'].forEach(function(route) {
     langs.forEach(function(lang) {
       routes.push({ route: route, lang: lang });
     });
@@ -588,7 +591,8 @@ function getSitemapRoutes() {
     pages.forEach(function(p) {
       const active = String(p.active).toUpperCase() === 'TRUE' || p.active === true || p.active === 1;
       const slug = String(p.slug || '').trim();
-      if (active && slug) {
+      // Skip the `home` slug: it is the homepage (/) and already covered above.
+      if (active && slug && slug.toLowerCase() !== 'home') {
         langs.forEach(function(lang) {
           routes.push({ route: slug, lang: lang });
         });

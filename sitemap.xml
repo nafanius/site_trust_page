@@ -167,33 +167,6 @@
   </url>
 
   <url>
-    <loc>https://nafanius.github.io/site_trust_page/home</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/home"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/home"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/home"/>
-  </url>
-
-  <url>
-    <loc>https://nafanius.github.io/site_trust_page/pl/home</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/home"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/home"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/home"/>
-  </url>
-
-  <url>
-    <loc>https://nafanius.github.io/site_trust_page/ru/home</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nafanius.github.io/site_trust_page/home"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://nafanius.github.io/site_trust_page/pl/home"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://nafanius.github.io/site_trust_page/ru/home"/>
-  </url>
-
-  <url>
     <loc>https://nafanius.github.io/site_trust_page/news/citizen-poland</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

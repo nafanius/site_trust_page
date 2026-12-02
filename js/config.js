@@ -6,10 +6,10 @@
 const CONFIG = {
   // Replace with your deployed Google Apps Script Web App URL
   // Example: "https://script.google.com/macros/s/XXXXXXXXXXXXXXXX/exec"
-  API_URL: "https://script.google.com/macros/s/AKfycbyIse3Nk4wu-ZxW--UIhUm-VCxJ7_yO5UfNFmoGHE7NK3Y3B1DIUeZhWME97iW8Y5tgPA/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbwosK24VE3BMlDgTIoUxeVWv6ZVeotTRHNwVnAqK-8fF4hA-pxMZL95nPyYQ3g518Lg/exec",
 
   //api for form
-  API_FORM: "https://script.google.com/macros/s/AKfycbzfd1LKEN-JPXoHC3dbWNyqsgWT10NwoQbC9FBU42sq4Zqrq5pn9UL1qCO7c5fPsi4TsQ/exec",
+  // API_FORM: "https://script.google.com/macros/s/AKfycbzfd1LKEN-JPXoHC3dbWNyqsgWT10NwoQbC9FBU42sq4Zqrq5pn9UL1qCO7c5fPsi4TsQ/exec",
 
   // Default fallback language if a translation is missing
   FALLBACK_LANGUAGE: "en",

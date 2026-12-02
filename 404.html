@@ -17,41 +17,74 @@
   <script>
     (function () {
       var loc = window.location;
-      // The full path the user originally requested (including search/hash)
-      var intended = (loc.pathname || '/') + (loc.search || '') + (loc.hash || '');
+      var pathname = loc.pathname || '/';
+      // The full path the user originally requested (including search/hash).
+      var intended = pathname + (loc.search || '') + (loc.hash || '');
 
-      // Compute the directory that actually contains index.html and 404.html.
-      // We strip language prefixes and known app route segments so that
-      // requests like /ru, /pl/news, /my-repo/ru/about all redirect to the
-      // correct sibling index.html (supports root + GitHub project sites).
-      function getAppBaseDir(pathname) {
-        var p = String(pathname || '/').split('?')[0].split('#')[0];
-        // Treat index.html etc as directory
-        p = p.replace(/\/index\.html?$/i, '/').replace(/\.html?$/i, '');
+      function show404() {
+        try {
+          document.body.innerHTML =
+            '<p style="font-family:sans-serif;padding:2rem;text-align:center;color:#64748b;">404 — Not Found</p>';
+        } catch (e) {}
+      }
+
+      // 1) STATIC-FILE GUARD.
+      // If the last path segment has a non-HTML extension (e.g. /sitemap.xml,
+      // /robots.txt, /assets/logo.png), it is a real file request. Never SPA-
+      // redirect those — doing so caused an infinite loop
+      // (/sitemap.xml/index.html?__spa_path=...). Show a clean 404 instead.
+      var lastSeg = pathname.split('/').pop() || '';
+      if (lastSeg.indexOf('.') !== -1 && !/\.html?$/i.test(lastSeg)) {
+        show404();
+        return;
+      }
+
+      // 2) LOOP GUARD (timestamp-based).
+      // If the SAME path is redirected to index.html within 3 seconds, we are
+      // in a redirect loop (e.g. index.html itself 404'd). Stop and show 404.
+      var gKey = '__spa_guard_path';
+      var gTime = '__spa_guard_time';
+      try {
+        var lastPath = sessionStorage.getItem(gKey) || '';
+        var lastTime = parseInt(sessionStorage.getItem(gTime) || '0', 10);
+        if (lastPath === intended && (Date.now() - lastTime) < 3000) {
+          show404();
+          return;
+        }
+        sessionStorage.setItem(gKey, intended);
+        sessionStorage.setItem(gTime, String(Date.now()));
+      } catch (e) {}
+
+      // 3) Compute the directory that actually contains index.html / 404.html.
+      // Strip language prefixes and known app route segments so requests like
+      // /ru, /pl/news, /my-repo/ru/about resolve to the correct sibling index.html.
+      function getAppBaseDir(p) {
+        p = String(p || '/').split('?')[0].split('#')[0];
         p = p.replace(/\/+/g, '/');
         if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
         var segs = p.split('/').filter(Boolean);
+        if (segs.length === 0) return '/';
 
-        // Segments that belong to the application (not deployment base)
         var knownApp = ['en', 'ru', 'pl', 'news', 'about', 'contact', 'contacts', 'page'];
         var known = {};
         for (var k = 0; k < knownApp.length; k++) known[knownApp[k]] = true;
 
         var i = 0;
         for (; i < segs.length; i++) {
-          if (known[segs[i].toLowerCase()]) break;
+          var seg = segs[i];
+          // A segment containing a dot is a FILE (sitemap.xml, index.html, ...),
+          // not part of the deployment base — stop here.
+          if (seg.indexOf('.') !== -1) break;
+          if (known[seg.toLowerCase()]) break;
         }
         var baseSegs = segs.slice(0, i);
         if (baseSegs.length === 0) return '/';
         return '/' + baseSegs.join('/') + '/';
       }
 
-      var baseDir = getAppBaseDir(loc.pathname || '/');
-      // Always use an origin-absolute path for the redirect target.
-      // This guarantees we load the real index.html regardless of the
-      // language-prefixed (or deep) path that triggered the 404.
+      var baseDir = getAppBaseDir(pathname);
+      // Origin-absolute target so we always load the real index.html.
       var target = baseDir + 'index.html?__spa_path=' + encodeURIComponent(intended);
-
       loc.replace(target);
     })();
   </script>

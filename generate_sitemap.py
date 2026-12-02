@@ -69,12 +69,6 @@ def fetch_sitemap_routes(api_url: str) -> list:
         {"route": "news", "lang": "en"},
         {"route": "news", "lang": "ru"},
         {"route": "news", "lang": "pl"},
-        {"route": "about", "lang": "en"},
-        {"route": "about", "lang": "ru"},
-        {"route": "about", "lang": "pl"},
-        {"route": "contacts", "lang": "en"},
-        {"route": "contacts", "lang": "ru"},
-        {"route": "contacts", "lang": "pl"},
     ]
 
     try:
@@ -113,6 +107,10 @@ def fetch_sitemap_routes(api_url: str) -> list:
     if not isinstance(routes, list) or not routes:
         print("[sitemap] Apps Script returned no routes; using structural fallback.")
         return structural_fallback
+
+    # Safety filter: the `home` slug is the homepage (/) and must never appear
+    # as a separate /home URL. Drop it regardless of what the API returns.
+    routes = [r for r in routes if str(r.get("route", "")).strip("/").lower() != "home"]
 
     return routes
 
