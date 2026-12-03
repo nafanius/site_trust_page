@@ -339,6 +339,57 @@
         </p>
       </div>
     `;
+
+    // SEO for fallback home page
+    const domainName = (typeof CONFIG !== 'undefined' && CONFIG.DOMAIN_NAME) ? CONFIG.DOMAIN_NAME : '';
+    const canonicalLink = domainName + (currentLang === 'en' ? '/' : `/${currentLang}/`);
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', escapeHtml(homeDesc).slice(0, 160));
+    let LinkCan = document.querySelector('link[rel="canonical"]');
+    if (LinkCan) LinkCan.setAttribute('href', canonicalLink);
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', canonicalLink);
+    let ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', siteName);
+    let ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', escapeHtml(homeDesc).slice(0, 200));
+    let ogImage = document.querySelector('meta[property="og:image"]');
+    if (!ogImage) {
+      ogImage = document.createElement('meta');
+      ogImage.setAttribute('property', 'og:image');
+      document.head.appendChild(ogImage);
+    }
+    ogImage.setAttribute('content', domainName + '/assets/1.webp');
+    
+    // hreflang for home page
+    const availableLangs = (window.I18n && typeof I18n.getAvailableLanguages === 'function')
+      ? I18n.getAvailableLanguages()
+      : ['en', 'ru', 'pl'];
+    availableLangs.forEach((altLang) => {
+      const altPath = altLang === 'en' ? '/' : `/${altLang}/`;
+      const altHref = `${domainName}${altPath}`;
+      let existing = document.querySelector(`link[rel="alternate"][hreflang="${altLang}"]`);
+      if (!existing) {
+        existing = document.createElement('link');
+        existing.setAttribute('rel', 'alternate');
+        existing.setAttribute('hreflang', altLang);
+        document.head.appendChild(existing);
+      }
+      existing.setAttribute('href', altHref);
+    });
+    let xDefault = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
+    if (!xDefault) {
+      xDefault = document.createElement('link');
+      xDefault.setAttribute('rel', 'alternate');
+      xDefault.setAttribute('hreflang', 'x-default');
+      document.head.appendChild(xDefault);
+    }
+    xDefault.setAttribute('href', domainName + '/');
   }
 
   function escapeHtml(str) {

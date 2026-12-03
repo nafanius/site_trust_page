@@ -93,7 +93,7 @@ const News = (() => {
 
     const imgHtml = item.image
       ? ` <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || 'News')}" 
-            class="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.03]" />`
+            class="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.03]" loading="lazy" />`
       : `<div style="height:160px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:0.9rem;">No image</div>`;
       
     const dateStr = item.date ? new Date(item.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
@@ -281,7 +281,7 @@ const News = (() => {
     if (ogDesc) ogDesc.setAttribute('content', desc);
 
     // og image
-    const imageOg = item.image || domainName + '/assets/1.png' || '';
+    const imageOg = item.image || domainName + '/assets/1.webp' || '';
 
     if (imageOg) {
       let ogImage = document.querySelector('meta[property="og:image"]');
@@ -311,12 +311,6 @@ const News = (() => {
   function escapeHtml(str) {
     if (!str) return '';
     return String(str);
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
   }
 
   return {

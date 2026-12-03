@@ -48,7 +48,7 @@ const API = (() => {
     const forceFetch = (typeof window !== 'undefined') &&
       (window.FORCE_FETCH === true || window.location.search.includes('forceFetch=1'));
     if (forceFetch) {
-      console.log('[API] forceFetch=1 → using fetch() path for debugging');
+      // console.log('[API] forceFetch=1 → using fetch() path for debugging');
       return false;
     }
 
@@ -92,11 +92,11 @@ const API = (() => {
       const fullUrl = url.toString();
 
       // === VERY IMPORTANT FOR DEBUGGING ===
-      console.log('%c[API] JSONP requesting ' + action, 'color:#0a66c2; font-size:13px');
-      console.log('%c    >>> COPY AND OPEN THIS URL IN A NEW TAB (or incognito):', 'color:#d32f2f; font-weight:bold; font-size:13px');
-      console.log('%c' + fullUrl, 'color:#1e40af; font-family:monospace; font-size:12px');
-      console.log('    Expected in new tab: something like  jsonp_cb_...( {"success":true, "data": ... } )');
-      console.log('    If you see that → backend is OK, problem is in THIS browser (adblocker etc.)');
+      // console.log('%c[API] JSONP requesting ' + action, 'color:#0a66c2; font-size:13px');
+      // console.log('%c    >>> COPY AND OPEN THIS URL IN A NEW TAB (or incognito):', 'color:#d32f2f; font-weight:bold; font-size:13px');
+      // console.log('%c' + fullUrl, 'color:#1e40af; font-family:monospace; font-size:12px');
+      // console.log('    Expected in new tab: something like  jsonp_cb_...( {"success":true, "data": ... } )');
+      // console.log('    If you see that → backend is OK, problem is in THIS browser (adblocker etc.)');
 
       const script = document.createElement('script');
       script.src = fullUrl;
@@ -109,14 +109,14 @@ const API = (() => {
       // Define callback BEFORE we append the script
       window[callbackName] = function (response) {
         cleanup();
-        console.log('[API] ✓ JSONP callback SUCCESS for', action);
-        console.log('[API][JSONP] raw response for', action, ':', response);
+        // console.log('[API] ✓ JSONP callback SUCCESS for', action);
+        // console.log('[API][JSONP] raw response for', action, ':', response);
         if (response && typeof response === 'object') {
           if (response.success === false) {
             resolve({ success: false, error: response.error || 'Unknown error' });
           } else {
             const data = response.data !== undefined ? response.data : response;
-            console.log('[API][JSONP] resolved data for', action, ':', data);
+            // console.log('[API][JSONP] resolved data for', action, ':', data);
             resolve({ success: true, data });
           }
         } else {
@@ -126,13 +126,13 @@ const API = (() => {
 
       script.onerror = (ev) => {
         cleanup();
-        console.error('[API] ✗ JSONP FAILED to load script for', action);
-        console.error('Failed URL:', fullUrl);
-        console.error('This is almost always caused by the BROWSER blocking the request, not the server.');
-        console.error('Common blockers: uBlock Origin, AdBlock, Brave Shields, Firefox Tracking Protection, corporate firewall.');
-        console.error('');
-        console.error('>>> ACTION: Open the URL printed above in a completely new tab (or incognito window).');
-        console.error('    If you see valid JSONP text there, the problem is your browser/extensions.');
+        // console.error('[API] ✗ JSONP FAILED to load script for', action);
+        // console.error('Failed URL:', fullUrl);
+        // console.error('This is almost always caused by the BROWSER blocking the request, not the server.');
+        // console.error('Common blockers: uBlock Origin, AdBlock, Brave Shields, Firefox Tracking Protection, corporate firewall.');
+        // console.error('');
+        // console.error('>>> ACTION: Open the URL printed above in a completely new tab (or incognito window).');
+        // console.error('    If you see valid JSONP text there, the problem is your browser/extensions.');
         resolve({ success: false, error: 'JSONP script blocked by browser (adblocker / shield / extension). See console for the URL to test.' });
       };
 
@@ -146,7 +146,7 @@ const API = (() => {
       setTimeout(() => {
         if (window[callbackName]) {
           cleanup();
-          console.warn('[API] JSONP timed out for', action);
+          // console.warn('[API] JSONP timed out for', action);
           resolve({ success: false, error: 'JSONP request timed out' });
         }
       }, 18000);
@@ -166,7 +166,7 @@ const API = (() => {
    if (useCache && cacheableActions.has(action)) {
      const cached = getCached(action, params);
      if (cached) {
-       console.log('[API] cache hit for', action, params);
+      //  console.log('[API] cache hit for', action, params);
        return cached;
      }
    }
@@ -189,20 +189,20 @@ const API = (() => {
 
    const useJsonp = shouldUseJsonp();
 
-   console.log('%c[API] ========== DECISION for action="' + action + '" ==========', 'color:#b45309;font-weight:bold;font-size:12px');
-   console.log('[API] BASE_URL =', BASE_URL);
-   console.log('[API] window.location.origin =', (typeof window !== 'undefined' ? window.location.origin : 'no-window'));
-   console.log('[API] forceFetch=1 or window.FORCE_FETCH?', (typeof window !== 'undefined') && (window.FORCE_FETCH === true || (window.location && window.location.search.includes('forceFetch=1'))));
-   console.log('[API] shouldUseJsonp() returned:', useJsonp);
+  //  console.log('%c[API] ========== DECISION for action="' + action + '" ==========', 'color:#b45309;font-weight:bold;font-size:12px');
+  //  console.log('[API] BASE_URL =', BASE_URL);
+  //  console.log('[API] window.location.origin =', (typeof window !== 'undefined' ? window.location.origin : 'no-window'));
+  //  console.log('[API] forceFetch=1 or window.FORCE_FETCH?', (typeof window !== 'undefined') && (window.FORCE_FETCH === true || (window.location && window.location.search.includes('forceFetch=1'))));
+  //  console.log('[API] shouldUseJsonp() returned:', useJsonp);
 
    let result;
    if (useJsonp) {
-     console.log('%c[API] >>> SKIPPING fetch() completely — taking JSONP path for "' + action + '"', 'color:#b45309;font-weight:bold');
-     console.log('%c[API] (This is why your console.log(text) and console.log(json) inside the fetch block NEVER run)', 'color:#b45309');
+    //  console.log('%c[API] >>> SKIPPING fetch() completely — taking JSONP path for "' + action + '"', 'color:#b45309;font-weight:bold');
+    //  console.log('%c[API] (This is why your console.log(text) and console.log(json) inside the fetch block NEVER run)', 'color:#b45309');
      result = await jsonpRequest(action, params);
    } else {
      // Only reached when shouldUseJsonp() returned false
-     console.log('%c[API] >>> TAKING fetch() path for "' + action + '" — your console.log(text/json) can now appear', 'color:#059669;font-weight:bold');
+    //  console.log('%c[API] >>> TAKING fetch() path for "' + action + '" — your console.log(text/json) can now appear', 'color:#059669;font-weight:bold');
 
      // Normal fetch path (production on GitHub Pages, etc.)
      // Google Apps Script Web Apps are extremely unreliable with CORS.
@@ -214,24 +214,21 @@ const API = (() => {
          credentials: 'omit'
        });
 
-       const text = await response.text();
-        
-       console.log(text)
+        const text = await response.text();
 
 
        // If the response is clearly not JSON (e.g. Google error page, "TypeError: setHeaders", HTML)
        // then the normal path is broken — fall back to JSONP which is known to work.
        const trimmed = text.trim();
        if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) {
-         console.warn('[API] fetch() returned non-JSON (probably Apps Script error page). Using JSONP fallback.');
+        //  console.warn('[API] fetch() returned non-JSON (probably Apps Script error page). Using JSONP fallback.');
          result = await jsonpRequest(action, params);
        } else {
          let json;
-         try {
-           json = JSON.parse(trimmed);
-           console.log(json)
-         } catch (parseErr) {
-           console.warn('[API] fetch() returned invalid JSON. Using JSONP fallback.');
+          try {
+            json = JSON.parse(trimmed);
+          } catch (parseErr) {
+          //  console.warn('[API] fetch() returned invalid JSON. Using JSONP fallback.');
            result = await jsonpRequest(action, params);
          }
 
@@ -249,7 +246,7 @@ const API = (() => {
        }
      } catch (err) {
        // Network / CORS error → JSONP
-       console.warn('[API] fetch() failed, trying JSONP fallback...', err.message);
+      //  console.warn('[API] fetch() failed, trying JSONP fallback...', err.message);
        result = await jsonpRequest(action, params);
      }
    }
@@ -267,14 +264,13 @@ const API = (() => {
    */
   function clearCache() {
    responseCache.clear();
-   console.log('[API] response cache cleared');
+  //  console.log('[API] response cache cleared');
   }
 
   // === Public API methods ===
 
   async function settings() {
     const res = await request('settings');
-    console.log(res)
     if (res.success && res.data) {
       // Cache globally for convenience (used by i18n, footer, etc.)
       window.siteSettings = res.data;

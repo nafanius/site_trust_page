@@ -1,13 +1,12 @@
 /**
- * VisaPlace UI Example - Main JavaScript
- * All interactive components: mobile menu, dropdowns, tabs, accordion, modal, form validation
+ * form.js
+ * Contact form handling with validation and submission to Google Apps Script.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // initModal();
   setupDynamicFormObserver();
 });
-// Важно для bfcache (загрузка из кэша)
+
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) {
     const form = document.getElementById('contact-form');
@@ -22,59 +21,12 @@ window.addEventListener('pageshow', (event) => {
   }
 });
 
-
-/* ============================================
-   MODAL
-   ============================================ */
-let modal = null;
-
-function initModal() {
-  modal = document.getElementById('modal');
-  if (!modal) return;
-
-  const closeBtn = document.getElementById('modal-close');
-  const okBtn = document.getElementById('modal-ok');
-
-  const closeModal = () => {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = '';
-  };
-
-  closeBtn?.addEventListener('click', closeModal);
-  okBtn?.addEventListener('click', closeModal);
-
-  // Close on backdrop
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  // Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-      closeModal();
-    }
-  });
-}
-
-function showModal() {
-  if (!modal) return;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  document.body.style.overflow = 'hidden';
-
-  // Focus trap - focus first focusable
-  const focusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-  if (focusable) focusable.focus();
-}
-
 let formObserverSet = false;
 
 function setupDynamicFormObserver() {
   const form = document.getElementById('contact-form');
   if (form && form.dataset.initialized !== 'true') {
     initFormValidation();
-    initModal();
   }
 
   if (formObserverSet) return;
@@ -84,20 +36,16 @@ function setupDynamicFormObserver() {
     const currentForm = document.getElementById('contact-form');
     if (currentForm && currentForm.dataset.initialized !== 'true') {
       initFormValidation();
-      initModal();
     }
   });
 
   observer.observe(document.body, { childList: true, subtree: true });
 }
-/* ============================================
-   FORM VALIDATION + SUBMISSION
-   ============================================ */
+
 function initFormValidation() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
-  // Защита от повторного вызова (важно при кэше)
   if (form.dataset.initialized === 'true') return;
   form.dataset.initialized = 'true';
 
@@ -142,24 +90,28 @@ function initFormValidation() {
     const submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
 
-    await sendForm();
+    const success = await sendForm(form);
 
-    form.reset();
-    if (submitText) submitText.textContent = 'REQUEST CONSULTATION';
-    if (submitSpinner) submitSpinner.classList.add('hidden');
-    if (submitBtn) submitBtn.disabled = false;
-    if (successMsg) successMsg.classList.remove('hidden');
+    if (success) {
+      form.reset();
+      if (submitText) submitText.textContent = 'REQUEST CONSULTATION';
+      if (submitSpinner) submitSpinner.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = false;
+      if (successMsg) successMsg.classList.remove('hidden');
 
-    setTimeout(() => {
-      if (successMsg) successMsg.classList.add('hidden');
-      showModal();
-    }, 1200);
+      setTimeout(() => {
+        if (successMsg) successMsg.classList.add('hidden');
+      }, 5000);
+    } else {
+      if (submitText) submitText.textContent = 'REQUEST CONSULTATION';
+      if (submitSpinner) submitSpinner.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = false;
+    }
   };
 
   form._submitHandler = submitHandler;
   form.addEventListener('submit', submitHandler);
 
-  // blur-валидация (дубликаты не критичны)
   form.querySelectorAll('input, select, textarea').forEach(field => {
     field.addEventListener('blur', () => {
       if (field.hasAttribute('required') || field.id === 'phone') {
@@ -167,13 +119,13 @@ function initFormValidation() {
       }
     });
   });
-} 
-
+}
 
 function getErrorMessage(fieldId) {
   const messages = {
     name: 'Please enter your name.',
     phone: 'Please enter a valid phone number.',
+    message: 'Please enter your message.',
   };
   return messages[fieldId] || 'This field is required.';
 }
@@ -231,28 +183,15 @@ function validateSingleField(field) {
   }
 }
 
-
-// Expose a couple of helpers for manual testing in console
-window.VisaPlaceDemo = {
-  showThankYouModal: () => {
-    const modal = document.getElementById('modal');
-    if (modal) {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-  },
-  resetForm: () => {
-    const form = document.getElementById('consultation-form');
-    if (form) form.reset();
-  }
-};
-
-
-async function sendForm() {
-  const form = document.querySelector("#contact-form");
-  const FORM_URL = (typeof CONFIG !== 'undefined' && CONFIG.API_URL)
+async function sendForm(form) {
+  const formUrl = (typeof CONFIG !== 'undefined' && CONFIG.API_URL)
     ? CONFIG.API_URL
     : '';
+
+  if (!formUrl) {
+    console.error('API_URL not configured');
+    return false;
+  }
 
   const data = {
     name: form.name.value,
@@ -260,10 +199,24 @@ async function sendForm() {
     message: form.message.value
   };
 
-  await fetch(FORM_URL, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(data)
-  });
+  try {
+    const response = await fetch(formUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data)
+    });
 
+    return true;
+  } catch (error) {
+    console.error('Form submission error:', error);
+    return false;
+  }
 }
+
+window.TrustSiteForm = {
+  initFormValidation,
+  sendForm
+};

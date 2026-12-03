@@ -134,7 +134,7 @@ const Pages = (() => {
         ogImage.setAttribute('property', 'og:image');
         document.head.appendChild(ogImage);
       }
-      ogImage.setAttribute('content', domainName + '/assets/1.png');
+      ogImage.setAttribute('content', domainName + '/assets/1.webp');
     }
 
     if (page.slug) {
@@ -184,7 +184,7 @@ const Pages = (() => {
 
   function renderStandardTemplate(page, slug) {
     const imgHtml = page.image
-      ? `<img src="${escapeHtml(page.image)}" alt="${escapeHtml(page.title || '')}" style="max-height:380px;width:100%;object-fit:cover;border-radius:8px;margin:1.5rem 0;">`
+      ? `<img src="${escapeHtml(page.image)}" alt="${escapeHtml(page.title || '')}" style="max-height:380px;width:100%;object-fit:cover;border-radius:8px;margin:1.5rem 0;" loading="lazy">`
       : '';
 
     // Support rich translatable fields from page_translations
@@ -193,6 +193,7 @@ const Pages = (() => {
     const body = formatPageContent(page.content || '');
 
     return `
+        ${imgHtml}
         ${body}
     `;
 
@@ -262,7 +263,7 @@ const Pages = (() => {
   function renderRichTemplate(page, slug) {
     const imgHtml = page.image
       ? `<figure class="rich-featured-image">
-           <img src="${escapeHtml(page.image)}" alt="${escapeHtml(page.title || '')}">
+           <img src="${escapeHtml(page.image)}" alt="${escapeHtml(page.title || '')}" loading="lazy">
          </figure>`
       : '';
 
@@ -297,14 +298,7 @@ const Pages = (() => {
 
   function escapeHtml(str) {
     if (!str) return '';
-    return String(str)
-      .replace(/\n/g, '')
-      .replace(/\r?\n/g, '')
-    // .replace(/&/g, '&amp;')
-    // .replace(/</g, '&lt;')
-    // .replace(/>/g, '&gt;')
-    // .replace(/"/g, '&quot;')
-    // .replace(/'/g, '&#039;');
+    return String(str);
   }
 
   return {

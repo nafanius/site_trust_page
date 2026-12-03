@@ -48,7 +48,7 @@ const Router = (() => {
 
     const knownAppSegments = new Set([
       ...supportedLanguages,
-      'news', 'about', 'contact', 'contacts', 'page'
+      'news', 'contact', 'contacts', 'page'
     ]);
 
     for (let i = 0; i < segs.length; i++) {

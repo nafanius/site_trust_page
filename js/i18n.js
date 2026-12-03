@@ -105,9 +105,14 @@ const I18n = (() => {
     container.innerHTML = '';
     container.className = 'language-switcher';
 
-    // On language switch we always navigate to the home page of the target language
-    // (as requested). The switcher links and clicks target '/'.
-    const homeRoute = '/';
+    // Get current logical route to preserve when switching languages
+    let currentRoute = '/';
+    if (window.Router && typeof Router.getCurrentRoute === 'function') {
+      try {
+        const info = Router.getCurrentRoute();
+        if (info && info.route) currentRoute = info.route;
+      } catch (_) {}
+    }
 
     const ul = document.createElement('ul');
     ul.className = 'lang-list text-base font-semibold';
@@ -115,7 +120,7 @@ const I18n = (() => {
     availableLanguages.forEach(lang => {
       const li = document.createElement('li');
       const a = document.createElement('a');
-      a.href = localizedUrl(homeRoute, lang);
+      a.href = localizedUrl(currentRoute, lang);
       a.textContent = getLanguageName(lang);
       a.className = 'lang-link';
       if (lang === currentLanguage) {
@@ -126,7 +131,7 @@ const I18n = (() => {
       a.addEventListener('click', (e) => {
         if (window.Router && typeof Router.navigate === 'function') {
           e.preventDefault();
-          Router.navigate(homeRoute, lang);
+          Router.navigate(currentRoute, lang);
         }
       });
 
