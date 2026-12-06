@@ -29,9 +29,9 @@
   // Settings are loaded ONLY once at bootstrap. They are not re-fetched on navigation.
   let settings = {};
   if (window.API) {
-    console.log('[App] Loading settings from API...');
+    // console.log('[App] Loading settings from API...');
     const settingsRes = await API.settings();
-    console.log('[App] Settings response:', settingsRes);
+    // console.log('[App] Settings response:', settingsRes);
 
     if (settingsRes.success && settingsRes.data) {
       settings = settingsRes.data;
@@ -41,8 +41,8 @@
         lastLang = currentLang;
       }
     } else {
-      console.error('[App] CRITICAL: Failed to load settings from Google Apps Script.');
-      console.error('Error:', settingsRes.error);
+      // console.error('[App] CRITICAL: Failed to load settings from Google Apps Script.');
+      // console.error('Error:', settingsRes.error);
       showApiErrorBanner(settingsRes.error);
       // Continue with defaults
     }
@@ -166,7 +166,7 @@
     currentLang = newLang;
 
     if (langChanged) {
-      console.log('[App] Language changed from', lastLang, 'to', newLang, '— performing full re-render + cache clear');
+      // console.log('[App] Language changed from', lastLang, 'to', newLang, '— performing full re-render + cache clear');
       if (window.API && typeof API.clearCache === 'function') {
         API.clearCache();
       }

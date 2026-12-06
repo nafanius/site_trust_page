@@ -70,7 +70,7 @@ const API = (() => {
    * We log the exact URL so you can test it manually in a new tab if it fails.
    */
   function jsonpRequest(action, params = {}) {
-    console.log('[API][JSONP] entering jsonpRequest for', action);
+    // console.log('[API][JSONP] entering jsonpRequest for', action);
     return new Promise((resolve) => {
       if (!BASE_URL) {
         resolve({ success: false, error: 'API_URL is not configured.' });
@@ -137,7 +137,7 @@ const API = (() => {
       };
 
       script.onload = () => {
-        console.log('[API] script.onload for', action, '— waiting for the callback to be invoked by the response...');
+        // console.log('[API] script.onload for', action, '— waiting for the callback to be invoked by the response...');
       };
 
       document.head.appendChild(script);
@@ -159,7 +159,7 @@ const API = (() => {
    * Uses in-memory cache for same-language navigations to avoid repeated full API calls.
    */
   async function request(action, params = {}, { useCache = true } = {}) {
-   console.log('[API] request() called for action=', action, 'params=', params);
+  //  console.log('[API] request() called for action=', action, 'params=', params);
 
    // Check cache first for read actions (settings, news, page, menu)
    const cacheableActions = new Set(['settings', 'news', 'page', 'menu']);

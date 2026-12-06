@@ -12,5 +12,5 @@ Allow: /
 Disallow: /apps-script/
 Disallow: /.git/
 
-Sitemap: https://nafanius.github.io/site_trust_page/sitemap.xml
+Sitemap: https://trustinpoland.com/sitemap.xml
 
