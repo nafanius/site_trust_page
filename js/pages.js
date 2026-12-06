@@ -139,7 +139,7 @@ const Pages = (() => {
 
     if (page.slug) {
       let langSlug = I18n.localizedUrl(page.slug, currentLang);
-      if (langSlug.endsWith('home')) {
+      if (langSlug.endsWith('/home') || langSlug === 'home') {
         langSlug = langSlug.slice(0, -4);
       }
       const canonicalLink = `${domainName}${langSlug}`;
@@ -156,9 +156,12 @@ const Pages = (() => {
       const availableLangs = (window.I18n && typeof I18n.getAvailableLanguages === 'function')
         ? I18n.getAvailableLanguages()
         : ['en', 'ru', 'pl'];
-      availableLangs.forEach((altLang) => {
-        const altPath = I18n.localizedUrl(page.slug, altLang);
-        const altHref = `${domainName}${altPath}`;
+       availableLangs.forEach((altLang) => {
+         let altPath = I18n.localizedUrl(page.slug, altLang);
+         if (altPath.endsWith('/home') || altPath === 'home') {
+           altPath = altPath.slice(0, -4);
+         }
+         const altHref = `${domainName}${altPath}`;
         let existing = document.querySelector(`link[rel="alternate"][hreflang="${altLang}"]`);
         if (!existing) {
           existing = document.createElement('link');
@@ -176,7 +179,11 @@ const Pages = (() => {
         xDefault.setAttribute('hreflang', 'x-default');
         document.head.appendChild(xDefault);
       }
-      xDefault.setAttribute('href', `${domainName}${I18n.localizedUrl(page.slug, 'en')}`);
+      let xDefaultPath = I18n.localizedUrl(page.slug, 'en');
+      if (xDefaultPath.endsWith('/home') || xDefaultPath === 'home') {
+        xDefaultPath = xDefaultPath.slice(0, -4);
+      }
+      xDefault.setAttribute('href', `${domainName}${xDefaultPath}`);
     }
   }
 
