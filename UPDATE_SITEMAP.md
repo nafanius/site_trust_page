@@ -4,7 +4,8 @@
 и нет Python-эндпоинтов. Контент берётся из **Google Sheets** через
 Google Apps Script (JSON API). Файл `sitemap.xml` — статический файл в репозитории,
 его нужно перегенерировать и закоммитить при изменении структуры сайта.
-
+class="button-new inline-flex justify-center px-8 py-3 rounded-md bg-[#f9794c] font-semibold hover:bg-[#e56a3f]"
+class="button-new inline-flex justify-center px-8 py-3 rounded-md bg-[#f9794c] font-semibold hover:bg-[#e56a3f]"
 ## Что делает generate_sitemap.py
 
 `generate_sitemap.py` вызывает Apps Script endpoint `?action=sitemap`, который
