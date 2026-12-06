@@ -19,7 +19,7 @@ const CONFIG = {
 
   // Canonical site URL used for SEO (canonical, og:url, sitemap).
   // GitHub Pages project site: https://<user>.github.io/<repo>/
-  DOMAIN_NAME: 'https://trustinpoland.com/',
+  DOMAIN_NAME: 'https://trustinpoland.com',
 
   // Site name for SEO and page title
   SITE_NAME: 'Trust In Poland Legal'
