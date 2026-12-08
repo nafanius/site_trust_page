@@ -82,7 +82,8 @@
         return '/' + baseSegs.join('/') + '/';
       }
 
-      var baseDir = getAppBaseDir(pathname);
+      var host = window.location.hostname || '';
+      var baseDir = /github\.io$/i.test(host) ? getAppBaseDir(pathname) : '/';
       // Origin-absolute target so we always load the real index.html.
       var target = baseDir + 'index.html?__spa_path=' + encodeURIComponent(intended);
       loc.replace(target);

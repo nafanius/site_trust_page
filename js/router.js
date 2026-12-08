@@ -81,6 +81,13 @@ const Router = (() => {
   function detectBasePath() {
     if (basePath) return basePath;
 
+    // Custom domains (e.g. trustinpoland.com) are served from root; no repo base.
+    const host = (window.location && window.location.hostname) || '';
+    if (!/github\.io$/i.test(host)) {
+      basePath = '';
+      return basePath;
+    }
+
     const candidate = window.location.pathname || '/';
     let detected = computeBaseFromPath(candidate);
     if (detected === '/') detected = '';
