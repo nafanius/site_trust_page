@@ -19,7 +19,7 @@
       var loc = window.location;
       var pathname = loc.pathname || '/';
       // The full path the user originally requested (including search/hash).
-      var intended = pathname + (loc.search || '') + (loc.hash || '');
+      var intended = pathname + (loc.hash || '');
 
       function show404() {
         try {

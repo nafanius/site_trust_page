@@ -147,9 +147,11 @@ const Router = (() => {
     if (spaMatch) {
       try {
         intendedPath = decodeURIComponent(spaMatch[1]);
+        // Drop any query string to avoid nested __spa_path accumulation
+        intendedPath = intendedPath.split('?')[0].split('#')[0];
         if (!intendedPath.startsWith('/')) intendedPath = '/' + intendedPath;
       } catch (_) {
-        intendedPath = '/' + (spaMatch[1] || '');
+        intendedPath = '/' + (spaMatch[1] || '').split('?')[0];
       }
     }
 
@@ -168,7 +170,8 @@ const Router = (() => {
     }
 
     if (intendedPath) {
-      // Remove the __spa_path (and any other spa query junk) and set clean URL
+      // Drop any (possibly nested) query string to avoid __spa_path accumulation
+      intendedPath = intendedPath.split('?')[0];
       const cleanUrl = intendedPath + (loc.hash || '');
       try {
         // Use replaceState so back button doesn't land on the ugly redirect URL
