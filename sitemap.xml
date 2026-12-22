@@ -220,4 +220,31 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://trustinpoland.com/ru/news/card-pobyt"/>
   </url>
 
+  <url>
+    <loc>https://trustinpoland.com/news/citizen-poland-changes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trustinpoland.com/news/citizen-poland-changes"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://trustinpoland.com/pl/news/citizen-poland-changes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trustinpoland.com/ru/news/citizen-poland-changes"/>
+  </url>
+
+  <url>
+    <loc>https://trustinpoland.com/pl/news/citizen-poland-changes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trustinpoland.com/news/citizen-poland-changes"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://trustinpoland.com/pl/news/citizen-poland-changes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trustinpoland.com/ru/news/citizen-poland-changes"/>
+  </url>
+
+  <url>
+    <loc>https://trustinpoland.com/ru/news/citizen-poland-changes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trustinpoland.com/news/citizen-poland-changes"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://trustinpoland.com/pl/news/citizen-poland-changes"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trustinpoland.com/ru/news/citizen-poland-changes"/>
+  </url>
+
 </urlset>
